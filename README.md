@@ -31,3 +31,7 @@ searching for entrypoints and functions
 - add timestamps to watch
 - add check if the program can even run (bpf is setup)
 - add watch modes file output
+
+- add --cgroup filtering after pid and uid
+- cleanup refactor
+- check uid caching cuz its sus

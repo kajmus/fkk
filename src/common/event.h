@@ -22,11 +22,26 @@ enum fkk_file_op {
     FKK_OP_OPEN_RDWR   = 3,
     FKK_OP_CREATE      = 4,
     FKK_OP_UNLINK      = 5,
-    FKK_OP_RENAME      = 6,
+    FKK_OP_RENAME_FROM = 6,
+    // FKK_OP_RENAME = 6,
     FKK_OP_CHMOD       = 7,
     FKK_OP_CHOWN       = 8,
+    FKK_OP_RENAME_TO   = 9,
+    FKK_OP_LINK_FROM   = 10,
+    FKK_OP_LINK_TO     = 11,
+    FKK_OP_SYMLINK     = 12,
+    FKK_OP_MKDIR       = 13,
+    FKK_OP_RMDIR       = 14,
+    FKK_OP_TRUNCATE    = 15,
     FKK_OP_MAX,
 };
+
+/* Helpers for the "which ops do I want" bitmask (bit N = op N). */
+#define FKK_OP_BIT(op)     (1U << (op))
+#define FKK_OP_MASK_ALL    ((1U << FKK_OP_MAX) - 1U)
+
+/* "no uid filter" marker. 0 can't be used - root is a valid uid. */
+#define FKK_ANY_UID        0xFFFFFFFFU
 
 /* Bitmaska dla pola flags */
 #define FLAG_PATH_TRUNCATED    (1U << 0) /* Ścieżka ucięta do MAX_PATH_LEN */
@@ -59,7 +74,7 @@ struct event {
     union {
         struct {
             __u32 op;            /* enum file_op */
-            __s32 ret;           /* 0 = sukces, <0 = kod błędu (np. -EACCES, -EPERM) */
+            // __u32 ret;
             __u32 dev;           /* Urządzenie docelowego pliku (s_dev) */
             __u64 inode;         /* Inode docelowego pliku (i_ino) */
             __u16 i_mode;        /* Typ pliku (REG, DIR, SOCK) + uprawnienia (0644) */

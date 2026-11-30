@@ -166,6 +166,78 @@ src/cli/cli.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cli.c.s
 .PHONY : src/cli/cli.c.s
 
+src/cli/cmd_gurad.o: src/cli/cmd_gurad.c.o
+.PHONY : src/cli/cmd_gurad.o
+
+# target to build an object file
+src/cli/cmd_gurad.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.o
+.PHONY : src/cli/cmd_gurad.c.o
+
+src/cli/cmd_gurad.i: src/cli/cmd_gurad.c.i
+.PHONY : src/cli/cmd_gurad.i
+
+# target to preprocess a source file
+src/cli/cmd_gurad.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.i
+.PHONY : src/cli/cmd_gurad.c.i
+
+src/cli/cmd_gurad.s: src/cli/cmd_gurad.c.s
+.PHONY : src/cli/cmd_gurad.s
+
+# target to generate assembly for a file
+src/cli/cmd_gurad.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.s
+.PHONY : src/cli/cmd_gurad.c.s
+
+src/cli/cmd_watch.o: src/cli/cmd_watch.c.o
+.PHONY : src/cli/cmd_watch.o
+
+# target to build an object file
+src/cli/cmd_watch.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cmd_watch.c.o
+.PHONY : src/cli/cmd_watch.c.o
+
+src/cli/cmd_watch.i: src/cli/cmd_watch.c.i
+.PHONY : src/cli/cmd_watch.i
+
+# target to preprocess a source file
+src/cli/cmd_watch.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cmd_watch.c.i
+.PHONY : src/cli/cmd_watch.c.i
+
+src/cli/cmd_watch.s: src/cli/cmd_watch.c.s
+.PHONY : src/cli/cmd_watch.s
+
+# target to generate assembly for a file
+src/cli/cmd_watch.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cmd_watch.c.s
+.PHONY : src/cli/cmd_watch.c.s
+
+src/common/ops.o: src/common/ops.c.o
+.PHONY : src/common/ops.o
+
+# target to build an object file
+src/common/ops.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/common/ops.c.o
+.PHONY : src/common/ops.c.o
+
+src/common/ops.i: src/common/ops.c.i
+.PHONY : src/common/ops.i
+
+# target to preprocess a source file
+src/common/ops.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/common/ops.c.i
+.PHONY : src/common/ops.c.i
+
+src/common/ops.s: src/common/ops.c.s
+.PHONY : src/common/ops.s
+
+# target to generate assembly for a file
+src/common/ops.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/common/ops.c.s
+.PHONY : src/common/ops.c.s
+
 src/main.o: src/main.c.o
 .PHONY : src/main.o
 
@@ -214,6 +286,30 @@ src/modes/watch.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/modes/watch.c.s
 .PHONY : src/modes/watch.c.s
 
+src/utils/parce.o: src/utils/parce.c.o
+.PHONY : src/utils/parce.o
+
+# target to build an object file
+src/utils/parce.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/parce.c.o
+.PHONY : src/utils/parce.c.o
+
+src/utils/parce.i: src/utils/parce.c.i
+.PHONY : src/utils/parce.i
+
+# target to preprocess a source file
+src/utils/parce.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/parce.c.i
+.PHONY : src/utils/parce.c.i
+
+src/utils/parce.s: src/utils/parce.c.s
+.PHONY : src/utils/parce.s
+
+# target to generate assembly for a file
+src/utils/parce.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/parce.c.s
+.PHONY : src/utils/parce.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -227,12 +323,24 @@ help:
 	@echo "... src/cli/cli.o"
 	@echo "... src/cli/cli.i"
 	@echo "... src/cli/cli.s"
+	@echo "... src/cli/cmd_gurad.o"
+	@echo "... src/cli/cmd_gurad.i"
+	@echo "... src/cli/cmd_gurad.s"
+	@echo "... src/cli/cmd_watch.o"
+	@echo "... src/cli/cmd_watch.i"
+	@echo "... src/cli/cmd_watch.s"
+	@echo "... src/common/ops.o"
+	@echo "... src/common/ops.i"
+	@echo "... src/common/ops.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
 	@echo "... src/modes/watch.o"
 	@echo "... src/modes/watch.i"
 	@echo "... src/modes/watch.s"
+	@echo "... src/utils/parce.o"
+	@echo "... src/utils/parce.i"
+	@echo "... src/utils/parce.s"
 .PHONY : help
 
 

@@ -1,20 +1,44 @@
 [
 {
   "directory": "/home/kamil/Documents/fkk/build",
-  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -g3 -O0 -fno-omit-frame-pointer -o CMakeFiles/fkk.dir/src/cli/cli.c.o -c /home/kamil/Documents/fkk/src/cli/cli.c",
+  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -o CMakeFiles/fkk.dir/src/cli/cli.c.o -c /home/kamil/Documents/fkk/src/cli/cli.c",
   "file": "/home/kamil/Documents/fkk/src/cli/cli.c",
   "output": "CMakeFiles/fkk.dir/src/cli/cli.c.o"
 },
 {
   "directory": "/home/kamil/Documents/fkk/build",
-  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -g3 -O0 -fno-omit-frame-pointer -o CMakeFiles/fkk.dir/src/main.c.o -c /home/kamil/Documents/fkk/src/main.c",
+  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -o CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.o -c /home/kamil/Documents/fkk/src/cli/cmd_gurad.c",
+  "file": "/home/kamil/Documents/fkk/src/cli/cmd_gurad.c",
+  "output": "CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.o"
+},
+{
+  "directory": "/home/kamil/Documents/fkk/build",
+  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -o CMakeFiles/fkk.dir/src/cli/cmd_watch.c.o -c /home/kamil/Documents/fkk/src/cli/cmd_watch.c",
+  "file": "/home/kamil/Documents/fkk/src/cli/cmd_watch.c",
+  "output": "CMakeFiles/fkk.dir/src/cli/cmd_watch.c.o"
+},
+{
+  "directory": "/home/kamil/Documents/fkk/build",
+  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -o CMakeFiles/fkk.dir/src/common/ops.c.o -c /home/kamil/Documents/fkk/src/common/ops.c",
+  "file": "/home/kamil/Documents/fkk/src/common/ops.c",
+  "output": "CMakeFiles/fkk.dir/src/common/ops.c.o"
+},
+{
+  "directory": "/home/kamil/Documents/fkk/build",
+  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -o CMakeFiles/fkk.dir/src/main.c.o -c /home/kamil/Documents/fkk/src/main.c",
   "file": "/home/kamil/Documents/fkk/src/main.c",
   "output": "CMakeFiles/fkk.dir/src/main.c.o"
 },
 {
   "directory": "/home/kamil/Documents/fkk/build",
-  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -g3 -O0 -fno-omit-frame-pointer -o CMakeFiles/fkk.dir/src/modes/watch.c.o -c /home/kamil/Documents/fkk/src/modes/watch.c",
+  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -o CMakeFiles/fkk.dir/src/modes/watch.c.o -c /home/kamil/Documents/fkk/src/modes/watch.c",
   "file": "/home/kamil/Documents/fkk/src/modes/watch.c",
   "output": "CMakeFiles/fkk.dir/src/modes/watch.c.o"
+},
+{
+  "directory": "/home/kamil/Documents/fkk/build",
+  "command": "/usr/bin/cc  -I/home/kamil/Documents/fkk/include -I/home/kamil/Documents/fkk/src -I/home/kamil/Documents/fkk/build/bpf_generated -std=gnu11 -Wall -Wextra -o CMakeFiles/fkk.dir/src/utils/parce.c.o -c /home/kamil/Documents/fkk/src/utils/parce.c",
+  "file": "/home/kamil/Documents/fkk/src/utils/parce.c",
+  "output": "CMakeFiles/fkk.dir/src/utils/parce.c.o"
 }
 ]
