@@ -214,30 +214,6 @@ src/cli/cmd_watch.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/cli/cmd_watch.c.s
 .PHONY : src/cli/cmd_watch.c.s
 
-src/common/ops.o: src/common/ops.c.o
-.PHONY : src/common/ops.o
-
-# target to build an object file
-src/common/ops.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/common/ops.c.o
-.PHONY : src/common/ops.c.o
-
-src/common/ops.i: src/common/ops.c.i
-.PHONY : src/common/ops.i
-
-# target to preprocess a source file
-src/common/ops.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/common/ops.c.i
-.PHONY : src/common/ops.c.i
-
-src/common/ops.s: src/common/ops.c.s
-.PHONY : src/common/ops.s
-
-# target to generate assembly for a file
-src/common/ops.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/common/ops.c.s
-.PHONY : src/common/ops.c.s
-
 src/main.o: src/main.c.o
 .PHONY : src/main.o
 
@@ -286,6 +262,102 @@ src/modes/watch.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/modes/watch.c.s
 .PHONY : src/modes/watch.c.s
 
+src/utils/cache.o: src/utils/cache.c.o
+.PHONY : src/utils/cache.o
+
+# target to build an object file
+src/utils/cache.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/cache.c.o
+.PHONY : src/utils/cache.c.o
+
+src/utils/cache.i: src/utils/cache.c.i
+.PHONY : src/utils/cache.i
+
+# target to preprocess a source file
+src/utils/cache.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/cache.c.i
+.PHONY : src/utils/cache.c.i
+
+src/utils/cache.s: src/utils/cache.c.s
+.PHONY : src/utils/cache.s
+
+# target to generate assembly for a file
+src/utils/cache.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/cache.c.s
+.PHONY : src/utils/cache.c.s
+
+src/utils/cgroup.o: src/utils/cgroup.c.o
+.PHONY : src/utils/cgroup.o
+
+# target to build an object file
+src/utils/cgroup.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/cgroup.c.o
+.PHONY : src/utils/cgroup.c.o
+
+src/utils/cgroup.i: src/utils/cgroup.c.i
+.PHONY : src/utils/cgroup.i
+
+# target to preprocess a source file
+src/utils/cgroup.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/cgroup.c.i
+.PHONY : src/utils/cgroup.c.i
+
+src/utils/cgroup.s: src/utils/cgroup.c.s
+.PHONY : src/utils/cgroup.s
+
+# target to generate assembly for a file
+src/utils/cgroup.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/cgroup.c.s
+.PHONY : src/utils/cgroup.c.s
+
+src/utils/helpers.o: src/utils/helpers.c.o
+.PHONY : src/utils/helpers.o
+
+# target to build an object file
+src/utils/helpers.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/helpers.c.o
+.PHONY : src/utils/helpers.c.o
+
+src/utils/helpers.i: src/utils/helpers.c.i
+.PHONY : src/utils/helpers.i
+
+# target to preprocess a source file
+src/utils/helpers.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/helpers.c.i
+.PHONY : src/utils/helpers.c.i
+
+src/utils/helpers.s: src/utils/helpers.c.s
+.PHONY : src/utils/helpers.s
+
+# target to generate assembly for a file
+src/utils/helpers.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/helpers.c.s
+.PHONY : src/utils/helpers.c.s
+
+src/utils/ops.o: src/utils/ops.c.o
+.PHONY : src/utils/ops.o
+
+# target to build an object file
+src/utils/ops.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/ops.c.o
+.PHONY : src/utils/ops.c.o
+
+src/utils/ops.i: src/utils/ops.c.i
+.PHONY : src/utils/ops.i
+
+# target to preprocess a source file
+src/utils/ops.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/ops.c.i
+.PHONY : src/utils/ops.c.i
+
+src/utils/ops.s: src/utils/ops.c.s
+.PHONY : src/utils/ops.s
+
+# target to generate assembly for a file
+src/utils/ops.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fkk.dir/build.make CMakeFiles/fkk.dir/src/utils/ops.c.s
+.PHONY : src/utils/ops.c.s
+
 src/utils/parce.o: src/utils/parce.c.o
 .PHONY : src/utils/parce.o
 
@@ -329,15 +401,24 @@ help:
 	@echo "... src/cli/cmd_watch.o"
 	@echo "... src/cli/cmd_watch.i"
 	@echo "... src/cli/cmd_watch.s"
-	@echo "... src/common/ops.o"
-	@echo "... src/common/ops.i"
-	@echo "... src/common/ops.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
 	@echo "... src/modes/watch.o"
 	@echo "... src/modes/watch.i"
 	@echo "... src/modes/watch.s"
+	@echo "... src/utils/cache.o"
+	@echo "... src/utils/cache.i"
+	@echo "... src/utils/cache.s"
+	@echo "... src/utils/cgroup.o"
+	@echo "... src/utils/cgroup.i"
+	@echo "... src/utils/cgroup.s"
+	@echo "... src/utils/helpers.o"
+	@echo "... src/utils/helpers.i"
+	@echo "... src/utils/helpers.s"
+	@echo "... src/utils/ops.o"
+	@echo "... src/utils/ops.i"
+	@echo "... src/utils/ops.s"
 	@echo "... src/utils/parce.o"
 	@echo "... src/utils/parce.i"
 	@echo "... src/utils/parce.s"

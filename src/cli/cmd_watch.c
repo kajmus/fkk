@@ -1,8 +1,9 @@
 #include <getopt.h>
 #include <stdio.h>
 #include <string.h>
-#include "../common/ops.h"
+#include "../utils/ops.h"
 #include "../utils/parse.h"
+#include "../utils/cgroup.h"
 #include "cli.h"
 
 static void watch_usage(FILE *out, const char *prog) {
@@ -12,8 +13,12 @@ static void watch_usage(FILE *out, const char *prog) {
             "  -p, --pid N            Only this process (TGID)\n"
             "  -u, --uid N|NAME       Only this user (real UID or login name)\n"
             "  -c, --comm NAME        Only processes with this name (max %d chars)\n"
+            "  -g, --cgroup-path DIR  Only this cgroup and its children\n"
             "  -P, --path-prefix DIR  Only files under DIR (absolute; repeatable)\n"
-            "  -o, --op LIST          Comma-separated options/groups: open, rename, link, all\n"
+            "  -o, --op LIST          Comma-separated options example: -o chmod,open\n"
+            "                         LIST: all, open, open_read, open_write, open_rdwr,\n"
+            "                         create,unlink,rename_from,rename_to,chmod,chown,\n"
+            "                         link_from,link_to,symlink,mkdir,rmdir,truncate\n"
             "  -v, --verbose          Enable verbose output\n"
             "  -h, --help             Show this help message\n",
             prog, TASK_COMM_LEN - 1);
@@ -43,6 +48,7 @@ cli_status_t cmd_watch_parse(const char *prog, int argc, char **argv, struct app
         { "pid",         required_argument, NULL, 'p' },
         { "uid",         required_argument, NULL, 'u' },
         { "comm",        required_argument, NULL, 'c' },
+        { "cgroup-path", required_argument, NULL, 'g'},
         { "path-prefix", required_argument, NULL, 'P' },
         { "op",          required_argument, NULL, 'o' },
         { "verbose",     no_argument,       NULL, 'v' },
@@ -50,9 +56,9 @@ cli_status_t cmd_watch_parse(const char *prog, int argc, char **argv, struct app
         { NULL, 0, NULL, 0 }
     };
 
-    optind = 0; // clear earlier getopt state
+    optind = 0;
     int c;
-    while ((c = getopt_long(argc, argv, "p:u:c:P:o:vh", long_opts, NULL)) != -1) {
+    while ((c = getopt_long(argc, argv, "p:u:c:g:P:o:vh", long_opts, NULL)) != -1) {
         switch (c) {
         case 'p':
             if (parse_u32(optarg, &opts->pid) != 0 || opts->pid == 0) {
@@ -71,6 +77,15 @@ cli_status_t cmd_watch_parse(const char *prog, int argc, char **argv, struct app
                 fprintf(stderr, "note: --comm is cut to %d characters\n", TASK_COMM_LEN - 1);
             snprintf(opts->comm, sizeof(opts->comm), "%s", optarg);
             opts->comm_set = true;
+            break;
+        case 'g':
+            int valid = validate_cgroup_path(optarg);
+            if (valid != 0) {
+                fprintf(stderr, "bad --cgroup-path '%s' (path requires %s)\n", optarg, CGROUP_MOUNT);
+                return CLI_ERR;
+            }
+            snprintf(opts->cgroup_path, sizeof(opts->cgroup_path), "%s", optarg);
+            opts->cgroup_set = true;
             break;
         case 'P':
             if (add_prefix(opts, optarg) != 0)

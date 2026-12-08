@@ -6,15 +6,15 @@
 #define APP_VERSION "0.1.0"
 
 static void print_global_help(const char *prog) {
-    printf("Usage: %s [global-options] <command> [command-options]\n\n"
-           "Commands:\n"
+    printf("Usage: %s [global-options] <mode> [mode-options]\n\n"
+           "Modes:\n"
            "  watch              Stream and filter filesystem events\n"
            "  guard              Enforce filesystem access policies\n\n"
            "Global options:\n"
            "  -v, --verbose      Enable verbose output\n"
            "  -V, --version      Print version and exit\n"
            "  -h, --help         Show this help message\n\n"
-           "Run '%s <command> --help' for command-specific options.\n",
+           "Run '%s <mode> --help' for mode-specific options.\n",
            prog, prog);
 }
 
@@ -49,7 +49,7 @@ cli_status_t cli_parse(int argc, char **argv, struct app_config *cfg) {
     }
 
     if (optind >= argc) {
-        fprintf(stderr, "error: missing command\n\n");
+        fprintf(stderr, "error: missing mode\n\n");
         print_global_help(prog);
         return CLI_ERR;
     }

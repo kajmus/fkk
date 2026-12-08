@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include <limits.h>
 #include "../common/limits.h"    
 #include "../common/event.h"     
 
@@ -22,14 +23,16 @@ typedef enum {
 
 
 struct watch_opts {
-    uint32_t pid;                // 0 = any process (TGID) -> goes to kernel
-    uint32_t uid;                // FKK_ANY_UID = any user -> goes to kernel
-    uint32_t op_mask;            // bit N = op N -> goes to kernel
-    bool     comm_set;           // true if --comm was given (checked in user space)
-    char     comm[TASK_COMM_LEN];// process name filter (max 15 chars)
-    int      n_prefixes;         // number of --path-prefix entries
+    uint32_t pid;
+    uint32_t uid;
+    uint32_t op_mask;
+    bool     comm_set;
+    char     comm[TASK_COMM_LEN];
+    int      n_prefixes;
     size_t   prefix_len[WATCH_MAX_PREFIXES];
     char     prefix[WATCH_MAX_PREFIXES][MAX_PATH_LEN];
+    bool     cgroup_set;
+    char     cgroup_path[PATH_MAX];
 };
 
 struct guard_opts{

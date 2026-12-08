@@ -5,4 +5,4 @@
 
 int mode_watch(struct app_config *cfg);
 
-#endif /* WATCH_H */
+#endif

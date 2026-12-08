@@ -11,9 +11,12 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/kamil/Documents/fkk/src/cli/cli.c" "CMakeFiles/fkk.dir/src/cli/cli.c.o" "gcc" "CMakeFiles/fkk.dir/src/cli/cli.c.o.d"
   "/home/kamil/Documents/fkk/src/cli/cmd_gurad.c" "CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.o" "gcc" "CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.o.d"
   "/home/kamil/Documents/fkk/src/cli/cmd_watch.c" "CMakeFiles/fkk.dir/src/cli/cmd_watch.c.o" "gcc" "CMakeFiles/fkk.dir/src/cli/cmd_watch.c.o.d"
-  "/home/kamil/Documents/fkk/src/common/ops.c" "CMakeFiles/fkk.dir/src/common/ops.c.o" "gcc" "CMakeFiles/fkk.dir/src/common/ops.c.o.d"
   "/home/kamil/Documents/fkk/src/main.c" "CMakeFiles/fkk.dir/src/main.c.o" "gcc" "CMakeFiles/fkk.dir/src/main.c.o.d"
   "/home/kamil/Documents/fkk/src/modes/watch.c" "CMakeFiles/fkk.dir/src/modes/watch.c.o" "gcc" "CMakeFiles/fkk.dir/src/modes/watch.c.o.d"
+  "/home/kamil/Documents/fkk/src/utils/cache.c" "CMakeFiles/fkk.dir/src/utils/cache.c.o" "gcc" "CMakeFiles/fkk.dir/src/utils/cache.c.o.d"
+  "/home/kamil/Documents/fkk/src/utils/cgroup.c" "CMakeFiles/fkk.dir/src/utils/cgroup.c.o" "gcc" "CMakeFiles/fkk.dir/src/utils/cgroup.c.o.d"
+  "/home/kamil/Documents/fkk/src/utils/helpers.c" "CMakeFiles/fkk.dir/src/utils/helpers.c.o" "gcc" "CMakeFiles/fkk.dir/src/utils/helpers.c.o.d"
+  "/home/kamil/Documents/fkk/src/utils/ops.c" "CMakeFiles/fkk.dir/src/utils/ops.c.o" "gcc" "CMakeFiles/fkk.dir/src/utils/ops.c.o.d"
   "/home/kamil/Documents/fkk/src/utils/parce.c" "CMakeFiles/fkk.dir/src/utils/parce.c.o" "gcc" "CMakeFiles/fkk.dir/src/utils/parce.c.o.d"
   "" "fkk" "gcc" "CMakeFiles/fkk.dir/link.d"
   )

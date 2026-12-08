@@ -32,6 +32,10 @@ searching for entrypoints and functions
 - add check if the program can even run (bpf is setup)
 - add watch modes file output
 
-- add --cgroup filtering after pid and uid
 - cleanup refactor
-- check uid caching cuz its sus
+- doxygen 
+- drop counter initialization check
+
+
+
+- later switch pid, uid to hash maps for multi filter

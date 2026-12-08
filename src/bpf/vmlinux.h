@@ -65603,10 +65603,10 @@ struct gcry_mpi {
 
 struct gdt_page {
 	struct desc_struct gdt[16];
+	
 	long: 64;
 	long: 64;
-	long: 64;
-	long: 64;
+	long: 64;long: 64;
 	long: 64;
 	long: 64;
 	long: 64;

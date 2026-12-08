@@ -114,24 +114,10 @@ CMakeFiles/fkk.dir/src/cli/cmd_watch.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/fkk.dir/src/cli/cmd_watch.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/kamil/Documents/fkk/src/cli/cmd_watch.c -o CMakeFiles/fkk.dir/src/cli/cmd_watch.c.s
 
-CMakeFiles/fkk.dir/src/common/ops.c.o: CMakeFiles/fkk.dir/flags.make
-CMakeFiles/fkk.dir/src/common/ops.c.o: /home/kamil/Documents/fkk/src/common/ops.c
-CMakeFiles/fkk.dir/src/common/ops.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/fkk.dir/src/common/ops.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/common/ops.c.o -MF CMakeFiles/fkk.dir/src/common/ops.c.o.d -o CMakeFiles/fkk.dir/src/common/ops.c.o -c /home/kamil/Documents/fkk/src/common/ops.c
-
-CMakeFiles/fkk.dir/src/common/ops.c.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/fkk.dir/src/common/ops.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/kamil/Documents/fkk/src/common/ops.c > CMakeFiles/fkk.dir/src/common/ops.c.i
-
-CMakeFiles/fkk.dir/src/common/ops.c.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/fkk.dir/src/common/ops.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/kamil/Documents/fkk/src/common/ops.c -o CMakeFiles/fkk.dir/src/common/ops.c.s
-
 CMakeFiles/fkk.dir/src/main.c.o: CMakeFiles/fkk.dir/flags.make
 CMakeFiles/fkk.dir/src/main.c.o: /home/kamil/Documents/fkk/src/main.c
 CMakeFiles/fkk.dir/src/main.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/fkk.dir/src/main.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building C object CMakeFiles/fkk.dir/src/main.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/main.c.o -MF CMakeFiles/fkk.dir/src/main.c.o.d -o CMakeFiles/fkk.dir/src/main.c.o -c /home/kamil/Documents/fkk/src/main.c
 
 CMakeFiles/fkk.dir/src/main.c.i: cmake_force
@@ -145,7 +131,7 @@ CMakeFiles/fkk.dir/src/main.c.s: cmake_force
 CMakeFiles/fkk.dir/src/modes/watch.c.o: CMakeFiles/fkk.dir/flags.make
 CMakeFiles/fkk.dir/src/modes/watch.c.o: /home/kamil/Documents/fkk/src/modes/watch.c
 CMakeFiles/fkk.dir/src/modes/watch.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/fkk.dir/src/modes/watch.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/fkk.dir/src/modes/watch.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/modes/watch.c.o -MF CMakeFiles/fkk.dir/src/modes/watch.c.o.d -o CMakeFiles/fkk.dir/src/modes/watch.c.o -c /home/kamil/Documents/fkk/src/modes/watch.c
 
 CMakeFiles/fkk.dir/src/modes/watch.c.i: cmake_force
@@ -156,10 +142,66 @@ CMakeFiles/fkk.dir/src/modes/watch.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/fkk.dir/src/modes/watch.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/kamil/Documents/fkk/src/modes/watch.c -o CMakeFiles/fkk.dir/src/modes/watch.c.s
 
+CMakeFiles/fkk.dir/src/utils/cache.c.o: CMakeFiles/fkk.dir/flags.make
+CMakeFiles/fkk.dir/src/utils/cache.c.o: /home/kamil/Documents/fkk/src/utils/cache.c
+CMakeFiles/fkk.dir/src/utils/cache.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building C object CMakeFiles/fkk.dir/src/utils/cache.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/utils/cache.c.o -MF CMakeFiles/fkk.dir/src/utils/cache.c.o.d -o CMakeFiles/fkk.dir/src/utils/cache.c.o -c /home/kamil/Documents/fkk/src/utils/cache.c
+
+CMakeFiles/fkk.dir/src/utils/cache.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/fkk.dir/src/utils/cache.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/kamil/Documents/fkk/src/utils/cache.c > CMakeFiles/fkk.dir/src/utils/cache.c.i
+
+CMakeFiles/fkk.dir/src/utils/cache.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/fkk.dir/src/utils/cache.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/kamil/Documents/fkk/src/utils/cache.c -o CMakeFiles/fkk.dir/src/utils/cache.c.s
+
+CMakeFiles/fkk.dir/src/utils/cgroup.c.o: CMakeFiles/fkk.dir/flags.make
+CMakeFiles/fkk.dir/src/utils/cgroup.c.o: /home/kamil/Documents/fkk/src/utils/cgroup.c
+CMakeFiles/fkk.dir/src/utils/cgroup.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/fkk.dir/src/utils/cgroup.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/utils/cgroup.c.o -MF CMakeFiles/fkk.dir/src/utils/cgroup.c.o.d -o CMakeFiles/fkk.dir/src/utils/cgroup.c.o -c /home/kamil/Documents/fkk/src/utils/cgroup.c
+
+CMakeFiles/fkk.dir/src/utils/cgroup.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/fkk.dir/src/utils/cgroup.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/kamil/Documents/fkk/src/utils/cgroup.c > CMakeFiles/fkk.dir/src/utils/cgroup.c.i
+
+CMakeFiles/fkk.dir/src/utils/cgroup.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/fkk.dir/src/utils/cgroup.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/kamil/Documents/fkk/src/utils/cgroup.c -o CMakeFiles/fkk.dir/src/utils/cgroup.c.s
+
+CMakeFiles/fkk.dir/src/utils/helpers.c.o: CMakeFiles/fkk.dir/flags.make
+CMakeFiles/fkk.dir/src/utils/helpers.c.o: /home/kamil/Documents/fkk/src/utils/helpers.c
+CMakeFiles/fkk.dir/src/utils/helpers.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/fkk.dir/src/utils/helpers.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/utils/helpers.c.o -MF CMakeFiles/fkk.dir/src/utils/helpers.c.o.d -o CMakeFiles/fkk.dir/src/utils/helpers.c.o -c /home/kamil/Documents/fkk/src/utils/helpers.c
+
+CMakeFiles/fkk.dir/src/utils/helpers.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/fkk.dir/src/utils/helpers.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/kamil/Documents/fkk/src/utils/helpers.c > CMakeFiles/fkk.dir/src/utils/helpers.c.i
+
+CMakeFiles/fkk.dir/src/utils/helpers.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/fkk.dir/src/utils/helpers.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/kamil/Documents/fkk/src/utils/helpers.c -o CMakeFiles/fkk.dir/src/utils/helpers.c.s
+
+CMakeFiles/fkk.dir/src/utils/ops.c.o: CMakeFiles/fkk.dir/flags.make
+CMakeFiles/fkk.dir/src/utils/ops.c.o: /home/kamil/Documents/fkk/src/utils/ops.c
+CMakeFiles/fkk.dir/src/utils/ops.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building C object CMakeFiles/fkk.dir/src/utils/ops.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/utils/ops.c.o -MF CMakeFiles/fkk.dir/src/utils/ops.c.o.d -o CMakeFiles/fkk.dir/src/utils/ops.c.o -c /home/kamil/Documents/fkk/src/utils/ops.c
+
+CMakeFiles/fkk.dir/src/utils/ops.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/fkk.dir/src/utils/ops.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/kamil/Documents/fkk/src/utils/ops.c > CMakeFiles/fkk.dir/src/utils/ops.c.i
+
+CMakeFiles/fkk.dir/src/utils/ops.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/fkk.dir/src/utils/ops.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/kamil/Documents/fkk/src/utils/ops.c -o CMakeFiles/fkk.dir/src/utils/ops.c.s
+
 CMakeFiles/fkk.dir/src/utils/parce.c.o: CMakeFiles/fkk.dir/flags.make
 CMakeFiles/fkk.dir/src/utils/parce.c.o: /home/kamil/Documents/fkk/src/utils/parce.c
 CMakeFiles/fkk.dir/src/utils/parce.c.o: CMakeFiles/fkk.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building C object CMakeFiles/fkk.dir/src/utils/parce.c.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building C object CMakeFiles/fkk.dir/src/utils/parce.c.o"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/fkk.dir/src/utils/parce.c.o -MF CMakeFiles/fkk.dir/src/utils/parce.c.o.d -o CMakeFiles/fkk.dir/src/utils/parce.c.o -c /home/kamil/Documents/fkk/src/utils/parce.c
 
 CMakeFiles/fkk.dir/src/utils/parce.c.i: cmake_force
@@ -175,9 +217,12 @@ fkk_OBJECTS = \
 "CMakeFiles/fkk.dir/src/cli/cli.c.o" \
 "CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.o" \
 "CMakeFiles/fkk.dir/src/cli/cmd_watch.c.o" \
-"CMakeFiles/fkk.dir/src/common/ops.c.o" \
 "CMakeFiles/fkk.dir/src/main.c.o" \
 "CMakeFiles/fkk.dir/src/modes/watch.c.o" \
+"CMakeFiles/fkk.dir/src/utils/cache.c.o" \
+"CMakeFiles/fkk.dir/src/utils/cgroup.c.o" \
+"CMakeFiles/fkk.dir/src/utils/helpers.c.o" \
+"CMakeFiles/fkk.dir/src/utils/ops.c.o" \
 "CMakeFiles/fkk.dir/src/utils/parce.c.o"
 
 # External object files for target fkk
@@ -186,16 +231,19 @@ fkk_EXTERNAL_OBJECTS =
 fkk: CMakeFiles/fkk.dir/src/cli/cli.c.o
 fkk: CMakeFiles/fkk.dir/src/cli/cmd_gurad.c.o
 fkk: CMakeFiles/fkk.dir/src/cli/cmd_watch.c.o
-fkk: CMakeFiles/fkk.dir/src/common/ops.c.o
 fkk: CMakeFiles/fkk.dir/src/main.c.o
 fkk: CMakeFiles/fkk.dir/src/modes/watch.c.o
+fkk: CMakeFiles/fkk.dir/src/utils/cache.c.o
+fkk: CMakeFiles/fkk.dir/src/utils/cgroup.c.o
+fkk: CMakeFiles/fkk.dir/src/utils/helpers.c.o
+fkk: CMakeFiles/fkk.dir/src/utils/ops.c.o
 fkk: CMakeFiles/fkk.dir/src/utils/parce.c.o
 fkk: CMakeFiles/fkk.dir/build.make
 fkk: CMakeFiles/fkk.dir/compiler_depend.ts
 fkk: /usr/lib/x86_64-linux-gnu/libelf.so
 fkk: /usr/lib/x86_64-linux-gnu/libz.so
 fkk: CMakeFiles/fkk.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking C executable fkk"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kamil/Documents/fkk/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking C executable fkk"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/fkk.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
