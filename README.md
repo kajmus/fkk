@@ -31,3 +31,11 @@ searching for entrypoints and functions
 - add timestamps to watch
 - add check if the program can even run (bpf is setup)
 - add watch modes file output
+
+- cleanup refactor
+- doxygen 
+- drop counter initialization check
+
+
+
+- later switch pid, uid to hash maps for multi filter

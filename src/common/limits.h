@@ -2,3 +2,6 @@
 
 #define TASK_COMM_LEN	 16
 #define MAX_PATH_LEN 256
+
+// used in watch options for path prefix
+#define WATCH_MAX_PREFIXES 8

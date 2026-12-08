@@ -1,67 +1,73 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 #include <getopt.h>
+#include <stdio.h>
+#include <string.h>
 #include "cli.h"
 
-void cli_print_help(const char *prog_name) {
-    printf("usage: %s <watch|guard> [options]\n\n", prog_name);
-    printf("options:\n");
-    printf("  -p, --path             path to resource\n");
-    printf("  -v, --verbose          more logs\n");
+#define APP_VERSION "0.1.0"
+
+static void print_global_help(const char *prog) {
+    printf("Usage: %s [global-options] <mode> [mode-options]\n\n"
+           "Modes:\n"
+           "  watch              Stream and filter filesystem events\n"
+           "  guard              Enforce filesystem access policies\n\n"
+           "Global options:\n"
+           "  -v, --verbose      Enable verbose output\n"
+           "  -V, --version      Print version and exit\n"
+           "  -h, --help         Show this help message\n\n"
+           "Run '%s <mode> --help' for mode-specific options.\n",
+           prog, prog);
 }
 
-int cli_parse(int argc, char **argv, struct app_config *cfg) {
-    // 1. Ustawiamy wartości domyślne
+cli_status_t cli_parse(int argc, char **argv, struct app_config *cfg) {
     memset(cfg, 0, sizeof(*cfg));
-    cfg->refresh_ms = 1000;
-    cfg->target_path = "/";
+    const char *prog = (argc > 0 && argv[0]) ? argv[0] : "fkk";
 
-    if (argc < 2) {
-        cli_print_help(argv[0]);
-        return -1;
-    }
-
-    if (strcmp(argv[1], "watch") == 0) {
-        cfg->mode = MODE_WATCH;
-    } else if (strcmp(argv[1], "guard") == 0) {
-        cfg->mode = MODE_GUARD;
-    } else {
-        fprintf(stderr, "[ERROR]: Unknown option '%s'\n", argv[1]);
-        cli_print_help(argv[0]);
-        return -1;
-    }
-
-    argc--;
-    argv++;
-
-    static struct option long_options[] = {
-        {"path",     required_argument, 0, 'p'},
-        {"interval", required_argument, 0, 'i'},
-        {"block",    no_argument,       0, 'b'},
-        {"verbose",  no_argument,       0, 'v'},
-        {0, 0, 0, 0}
+    static const struct option global_opts[] = {
+        { "verbose", no_argument, NULL, 'v' },
+        { "version", no_argument, NULL, 'V' },
+        { "help",    no_argument, NULL, 'h' },
+        { NULL, 0, NULL, 0 }
     };
 
+    optind = 0;
     int opt;
-    while ((opt = getopt_long(argc, argv, "p:i:bv", long_options, NULL)) != -1) {
+    while ((opt = getopt_long(argc, argv, "+vqVh", global_opts, NULL)) != -1) {
         switch (opt) {
-            case 'p':
-                cfg->target_path = optarg;
-                break;
-            case 'i':
-                cfg->refresh_ms = atoi(optarg);
-                break;
-            case 'b':
-                cfg->block_writes = true;
-                break;
-            case 'v':
-                cfg->verbose = true;
-                break;
-            default:
-                return -1;
+        case 'v':
+            cfg->verbose = true;
+            break;
+        case 'V':
+            printf("%s %s\n", prog, APP_VERSION);
+            return CLI_EXIT;
+        case 'h':
+            print_global_help(prog);
+            return CLI_EXIT;
+        default:
+            print_global_help(prog);
+            return CLI_ERR;
         }
     }
 
-    return 0;
+    if (optind >= argc) {
+        fprintf(stderr, "error: missing mode\n\n");
+        print_global_help(prog);
+        return CLI_ERR;
+    }
+
+    const char *cmd = argv[optind];
+    int sub_argc = argc - optind;
+    char **sub_argv = argv + optind;
+
+    if (strcmp(cmd, "watch") == 0) {
+        cfg->mode = MODE_WATCH;
+        return cmd_watch_parse(prog, sub_argc, sub_argv, cfg);
+    }
+    if (strcmp(cmd, "guard") == 0) {
+        cfg->mode = MODE_GUARD;
+        return cmd_guard_parse(prog, sub_argc, sub_argv, cfg);
+    }
+
+    fprintf(stderr, "error: unknown command '%s'\n\n", cmd);
+    print_global_help(prog);
+    return CLI_ERR;
 }

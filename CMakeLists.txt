@@ -88,9 +88,10 @@ add_custom_target(generate_bpf_skeletons DEPENDS ${BPF_SKELETON_HEADERS})
 # 6. Kompilacja głównej aplikacji User Space
 file(GLOB APP_SOURCES 
     src/main.c
-    src/cli/*.c
-    src/common/*.h
-    src/modes/watch.c
+    src/cli/*
+    src/common/*
+    src/modes/*
+    src/utils/*
 )
 
 add_executable(fkk ${APP_SOURCES})

@@ -1,4 +1,3 @@
-// #define _POSIX_C_SOURCE 199309L
 #include <sys/types.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,57 +7,99 @@
 #include <errno.h>
 #include <unistd.h>
 #include <time.h>
+#include <string.h>
+#include <pwd.h>
 
 #include <bpf/libbpf.h>
 #include "../bpf/watch.skel.h"
 
 #include "../modes/modes.h"
 #include "../common/event.h"
+#include "../common/limits.h"
+#include "../utils/ops.h"
+#include "../utils/helpers.h"
+#include "../utils/cgroup.h"
 
-#define DROP_CHECK_INTERVAL_NS (1000000000ULL) // 1 second
+
 static volatile sig_atomic_t stop_program = 0;
-
 
 static void sig_handler(int signo) {
     // printf("\n[INFO] signal recived %d\n", signo);
-	(void)signo;
+    (void)signo;
     stop_program = 1;
 }
 
-static uint64_t now_monotonic_ns(void){
-	struct timespec ts;
-	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return (uint64_t)ts.tv_sec * DROP_CHECK_INTERVAL_NS + (uint64_t)ts.tv_nsec;
+struct watch_ctx {
+    const struct bpf_map *drops_map;
+    int num_cpus;
+    uint64_t *percpu_buf;
+    size_t percpu_buf_sz;
+    uint64_t prev_drops[FKK_OP_MAX];
+    uint64_t total_drops_seen;
+    uint64_t last_check_ns;
+    uint64_t events_in_batch;
+
+    const struct watch_opts *opts;
+
+    struct uid_cache_entry {
+        uint64_t expires_ns;
+        uint32_t uid;
+        bool     valid;
+        char     name[32];
+    } uid_cache[256];
+};
+
+static void uid_cache_lookup(struct watch_ctx *ctx, uint32_t uid,
+                             char out[32]){
+    struct watch_ctx *c = ctx;
+    struct uid_cache_entry *s = &c->uid_cache[uid & (256 - 1)];
+    uint64_t now = now_monotonic_ns();
+    const uint64_t TTL_NS = 60ULL * NSEC_PER_SEC;
+
+    if (!s->valid || s->uid != uid || now >= s->expires_ns){
+        char buf[4096];
+        struct passwd pw, *res = NULL;
+
+        if (getpwuid_r(uid, &pw, buf, sizeof(buf), &res) == 0 && res)
+            snprintf(s->name, sizeof(s->name), "%s", res->pw_name);
+        else
+            snprintf(s->name, sizeof(s->name), "%u", uid);
+
+        s->uid = uid;
+        s->valid = true;
+        s->expires_ns = now + TTL_NS;
+    }
+    memcpy(out, s->name, 32);
 }
 
-static const char *op_to_str(uint32_t op){
-	switch (op){
-		case FKK_OP_OPEN_READ: return "open_read";
-    	case FKK_OP_OPEN_WRITE: return "open_write";
-    	case FKK_OP_OPEN_RDWR: return "open_rdwr";
-    	case FKK_OP_CREATE: return "create";
-    	case FKK_OP_UNLINK: return "unlink";
-    	case FKK_OP_RENAME: return "rename";
-    	case FKK_OP_CHMOD: return "chmod";
-    	case FKK_OP_CHOWN: return "chown";
-		default: return "other";
-	}
+
+static bool path_has_prefix(const char *path, const char *prefix, size_t plen){
+    if (strncmp(path, prefix, plen) != 0)
+        return false;
+    return plen == 1 || path[plen] == '\0' || path[plen] == '/';
 }
-struct watch_ctx {
-	const struct bpf_map *drops_map;
-	int num_cpus;
-	uint64_t *percpu_buf;
-	size_t percpu_buf_sz;
-	uint64_t prev_drops[FKK_OP_MAX];
-	uint64_t total_drops_seen;
-	uint64_t last_check_ns;
-	uint64_t events_in_batch;
-};
+
+
+static bool event_matches(const struct watch_opts *o, const struct event *e){
+    if (o->comm_set && strncmp(e->comm, o->comm, TASK_COMM_LEN) != 0)
+        return false;
+
+    if (o->n_prefixes > 0){
+        if (e->type != FKK_EVENT_FILE)
+            return false;
+        bool hit = false;
+        for (int i = 0; i < o->n_prefixes && !hit; i++)
+            hit = path_has_prefix(e->file.path, o->prefix[i], o->prefix_len[i]);
+        if (!hit)
+            return false;
+    }
+    return true;
+}
 
 static int drop_tracker_init(struct watch_ctx *ctx, const struct bpf_map *drops_map){
     if (!drops_map) return -1;
 
-	int n = libbpf_num_possible_cpus();
+    int n = libbpf_num_possible_cpus();
     if (n <= 0) {
         fprintf(stderr, "[ERROR] libbpf_num_possible_cpus failed: %d\n", n);
         return -1;
@@ -83,7 +124,7 @@ static void drop_tracker_free(struct watch_ctx *ctx){
 }
 
 static void check_drops(struct watch_ctx *ctx, bool force){
-	// force is for exiting
+    // force is for exiting
     if (!ctx->drops_map || !ctx->percpu_buf)
         return;
 
@@ -139,94 +180,111 @@ static void check_drops(struct watch_ctx *ctx, bool force){
 
 static int handle_event(void *raw_ctx, void *data, size_t data_s){
     (void)data_s;
-	struct watch_ctx *ctx = raw_ctx;
-	struct event *e = data;
+    struct watch_ctx *ctx = raw_ctx;
+    struct event *e = data;
 
-	if(stop_program) return -EINTR;
+    if (stop_program) return -EINTR;
 
-    printf("[EVENT] type=%u op=%s pid=%u ppid=%u comm=%s path=%s flags=0x%x\n",
-           e->type, op_to_str(e->file.op), e->pid, e->ppid,
-           e->comm, e->file.path, e->flags);
-    if ((++ctx->events_in_batch & 1023ULL) == 0)
+    // count every event we RECEIVED filtered out or not
+    if ((++ctx->events_in_batch & 1023ULL) == 0) {
         check_drops(ctx, false);
+    }
+
+    if (!event_matches(ctx->opts, e))
+        return 0;
+
+    char user[32];
+    uid_cache_lookup(ctx, e->uid, user);
+
+    printf("[EVENT] type=%u op=%s pid=%u ppid=%u uid=%u user=%s comm=%s path=%s flags=0x%x\n",
+           e->type, op_to_str(e->file.op), e->pid, e->ppid, e->uid, user,
+           e->comm, e->file.path, e->flags);
 
     return 0;
 }
 
-static int libbpf_print_fn(enum libbpf_print_level level, const char *format, va_list args)
-{
-	// if (level == LIBBPF_DEBUG && !env.verbose)
-	// 	return 0;
-	return vfprintf(stderr, format, args);
-}
 
 int mode_watch(struct app_config *cfg){
     struct watch_bpf *skel;
     struct ring_buffer *rb = NULL;
-	struct watch_ctx ctx = {0};
-	int err = 0;
+    struct watch_ctx ctx = {0};
+    int err = 0;
+
     // debugging
-	// libbpf_set_print(libbpf_print_fn);
+    if (cfg && cfg->verbose) libbpf_set_print(libbpf_print_fn);
+
 	
-	(void)cfg;
+    const struct watch_opts no_filter = { .uid = FKK_ANY_UID, .op_mask = FKK_OP_MASK_ALL };
+    ctx.opts = cfg ? &cfg->watch : &no_filter;
+
     signal(SIGINT, sig_handler);
     signal(SIGTERM, sig_handler);
 
 
     skel = watch_bpf__open();
-	if (!skel) {
-		fprintf(stderr, "Failed to open BPF skeleton\n");
-		return 1;
-	}
+    if (!skel) {
+        fprintf(stderr, "Failed to open BPF skeleton\n");
+        return 1;
+    }
 
-	skel->rodata->self_tgid = (uint32_t)getpid();
+    skel->rodata->self_tgid  = (uint32_t)getpid();
+    skel->rodata->target_pid = ctx.opts->pid;
+    skel->rodata->target_uid = ctx.opts->uid;
+    skel->rodata->op_mask    = ctx.opts->op_mask;
+    skel->rodata->filter_cgroup =ctx.opts->cgroup_set;
 
     err = watch_bpf__load(skel);
-	if (err) {
-		fprintf(stderr, "Failed to load and verify BPF skeleton\n");
-		goto cleanup;
-	}
+    if (err) {
+        fprintf(stderr, "Failed to load and verify BPF skeleton\n");
+        goto cleanup;
+    }
 
-	if (drop_tracker_init(&ctx, skel->maps.drops) != 0) {
-	        err = -1;
-	        goto cleanup;
-	    }
+    if (drop_tracker_init(&ctx, skel->maps.drops) != 0) {
+            err = -1;
+            goto cleanup;
+        }
 
     err = watch_bpf__attach(skel);
-	if (err) {
-		fprintf(stderr, "Failed to attach BPF skeleton\n");
-		goto cleanup;
-	}
+    if (err) {
+        fprintf(stderr, "Failed to attach BPF skeleton\n");
+        goto cleanup;
+    }
+
+    if (ctx.opts->cgroup_set){
+        int map_fd = bpf_map__fd(skel->maps.monitored_cgroup);
+        __u64 cg_root_id = cgroup_get_root_id(ctx.opts->cgroup_path, &cg_root_id);
+        populate_cgroup_subtree(map_fd, ctx.opts->cgroup_path,  cg_root_id);
+    }
 
     rb = ring_buffer__new(bpf_map__fd(skel->maps.events), handle_event, &ctx, NULL);
-	if (!rb) {
-		err = -1;
-		fprintf(stderr, "Failed to create ring buffer\n");
-		goto cleanup;
-	}
+    if (!rb) {
+        err = -1;
+        fprintf(stderr, "Failed to create ring buffer\n");
+        goto cleanup;
+    }
 
 
-	while (!stop_program) {
-		err = ring_buffer__poll(rb, 100);
-		if (err == -EINTR){
-			err =0;
-			break;
-		}
-		if (err <0){
-			printf("Error polling perf buffer: %d\n", err);
-			break;
-		}
-		check_drops(&ctx, false);
-	}
+    while (!stop_program) {
+        err = ring_buffer__poll(rb, 100);
+        if (err == -EINTR){
+            err =0;
+            break;
+        }
+        if (err <0){
+            printf("Error polling perf buffer: %d\n", err);
+            break;
+        }
+        check_drops(&ctx, false);
+    }
 
-	check_drops(&ctx, true);
-	fprintf(stderr, "[INFO] Stopping. Total dropped events: %llu\n",
+    check_drops(&ctx, true);
+    fprintf(stderr, "[INFO] Stopping. Total dropped events: %llu\n",
             (unsigned long long)ctx.total_drops_seen);
 
 cleanup:
-	ring_buffer__free(rb);
-	drop_tracker_free( &ctx);
-	watch_bpf__destroy(skel);
+    ring_buffer__free(rb);
+    drop_tracker_free( &ctx);
+    watch_bpf__destroy(skel);
 
-	return err < 0 ? -err : 0;
+    return err < 0 ? -err : 0;
 }

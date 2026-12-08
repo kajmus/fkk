@@ -58,5 +58,7 @@ dkms.conf
 .vscode/
 .cache/
 
-# build
+# other
 build/
+test/
+gather.py
