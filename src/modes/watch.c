@@ -11,7 +11,7 @@
 #include <pwd.h>
 
 #include <bpf/libbpf.h>
-#include "../bpf/watch.skel.h"
+#include "watch.skel.h"
 
 #include "../modes/modes.h"
 #include "../common/event.h"

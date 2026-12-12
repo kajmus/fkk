@@ -146,3 +146,5 @@ target_link_libraries(fkk PRIVATE
 
 # Wymuszenie kolejności: najpierw eBPF (.skel.h), potem kod C
 add_dependencies(fkk generate_bpf_skeletons)
+
+set_source_files_properties(src/modes/watch.c PROPERTIES OBJECT_DEPENDS "${BPF_SKELETON_HEADERS}")

@@ -327,7 +327,7 @@ SEC("tp_btf/cgroup_mkdir")
 int BPF_PROG(on_cgroup_mkdir, struct cgroup *cgrp, const char *path){
     if (!filter_cgroup) return 0;
 
-    __u64 parent_id = BPF_CORE_READ(cgrp, kn, parent, id);
+    __u64 parent_id = BPF_CORE_READ(cgrp, kn, __parent, id);
     __u64 *root_cg = bpf_map_lookup_elem(&monitored_cgroup, &parent_id);
     if (!root_cg) return 0;
     __u64 root_val = *root_cg; //for verifier and race condition
