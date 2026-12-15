@@ -23,6 +23,10 @@ searching for entrypoints and functions
 
 # temp ideas
 
+# web server test
+create web server in cgroup (less variables for forking and shit)
+
+
 ## counting drops
 - counting drops in bpf once and if user space is not keeping up we need a way to filer them for performance since i think its more likealy they will be skipped in user space like saving to file or printing but i don't knwo how much
 

@@ -20,12 +20,15 @@ char LICENSE[] SEC("license") = "GPL";
 // to not include our program
 const volatile __u32 self_tgid  = 0;
 // 0 for everone else this specific one (maybe change this later for mulltiple?)
-const volatile __u32 target_pid = 0;
+// const volatile __u32 target_pid = 0;
 // 0 is root so needs other value
-const volatile __u32 target_uid = FKK_ANY_UID;
+// const volatile __u32 target_uid = FKK_ANY_UID;
 const volatile __u32 op_mask = FKK_OP_MASK_ALL ;
 
+const volatile bool filter_pid = false;
+const volatile bool filter_uid = false;
 const volatile bool filter_cgroup = false;
+
 
 
 //  MAPS -------------------------------------
@@ -63,6 +66,20 @@ struct {
     __type(value, __u64);
 } monitored_cgroup SEC(".maps");
 
+struct {
+    __uint(type, BPF_MAP_TYPE_HASH);
+    __uint(max_entires, 1024);
+    __type(key, __u32);
+    __type(value, __u8);
+} monitored_pid SEC(".maps");
+
+struct {
+    __uint(type, BPF_MAP_TYPE_HASH);
+    __uint(max_enitres, 1024);
+    __type(key, __u32);
+    __type(value, __u8);
+} monitored_uid SEC(".maps");
+
 // helper functions -----------------------------------------------------------------------------
 
 
@@ -78,11 +95,18 @@ static __always_inline struct event *event_begin(__u32 type, __u32 op){
     __u64 pid_tgid = bpf_get_current_pid_tgid();
     __u32 tgid = pid_tgid >> 32;
     if (tgid == self_tgid) return NULL;
-    if (target_pid && tgid != target_pid) return NULL;
 
-    __u64 uid_gid = bpf_get_current_uid_gid();
-    if (target_uid != FKK_ANY_UID && (__u32) uid_gid != target_uid) return NULL;
+    if (filter_pid){
+        __u32 *t = bpf_map_lookup_elem(&monitored_pid, &tgid);
+        if (!t) return NULL;
+    }
     
+    __u64 uid_gid = bpf_get_current_uid_gid();
+    __u32 c_uid = (__u32)uid_gid;
+    if (filter_uid){
+        __u32 *t = bpf_map_lookup_elem(&monitored_uid, &c_uid);
+        if (!t) return NULL;
+    }
     
     __u64 current_cg = bpf_get_current_cgroup_id(); 
     if (filter_cgroup){
@@ -345,3 +369,9 @@ int BPF_PROG(on_cgroup_rmdir, struct cgroup *cgrp, const char *path){
     return 0;
     
 }
+
+
+
+// SEC("tp_btf/sched_process_fork")
+
+// SEC("tp_btf/sched_process_exit.")

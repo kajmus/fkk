@@ -61,4 +61,5 @@ dkms.conf
 # other
 build/
 test/
+docs/
 gather.py
