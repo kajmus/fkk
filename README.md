@@ -40,6 +40,11 @@ create web server in cgroup (less variables for forking and shit)
 - doxygen 
 - drop counter initialization check
 
+- add file output 
 
 
-- later switch pid, uid to hash maps for multi filter
+- pids can be extended to look at parrent id not necesserly a map of given pids
+- (monitor) add auid filtering
+- (guard) pid should be skipped or overlookd mostly
+- (guard) uid can be policy helpers not a faundation- fauntation for guard should be cgorup
+- (guard) extend cgroup to struct containing id, policies, flags. this is for cases where w e look at the subtree or singular cgorup

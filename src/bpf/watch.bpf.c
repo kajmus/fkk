@@ -4,6 +4,7 @@
 #include <bpf/bpf_core_read.h>
 
 #include "../common/event.h"
+#include "../common/limits.h"
 
 
 char LICENSE[] SEC("license") = "GPL";
@@ -25,7 +26,7 @@ const volatile __u32 self_tgid  = 0;
 // const volatile __u32 target_uid = FKK_ANY_UID;
 const volatile __u32 op_mask = FKK_OP_MASK_ALL ;
 
-const volatile bool filter_pid = false;
+const volatile __u32 target_pid = 0;
 const volatile bool filter_uid = false;
 const volatile bool filter_cgroup = false;
 
@@ -66,16 +67,10 @@ struct {
     __type(value, __u64);
 } monitored_cgroup SEC(".maps");
 
-struct {
-    __uint(type, BPF_MAP_TYPE_HASH);
-    __uint(max_entires, 1024);
-    __type(key, __u32);
-    __type(value, __u8);
-} monitored_pid SEC(".maps");
 
 struct {
     __uint(type, BPF_MAP_TYPE_HASH);
-    __uint(max_enitres, 1024);
+    __uint(max_entries, FKK_MAX_UIDS);
     __type(key, __u32);
     __type(value, __u8);
 } monitored_uid SEC(".maps");
@@ -96,10 +91,7 @@ static __always_inline struct event *event_begin(__u32 type, __u32 op){
     __u32 tgid = pid_tgid >> 32;
     if (tgid == self_tgid) return NULL;
 
-    if (filter_pid){
-        __u32 *t = bpf_map_lookup_elem(&monitored_pid, &tgid);
-        if (!t) return NULL;
-    }
+    if (target_pid && tgid != target_pid) return NULL;
     
     __u64 uid_gid = bpf_get_current_uid_gid();
     __u32 c_uid = (__u32)uid_gid;
@@ -351,7 +343,7 @@ SEC("tp_btf/cgroup_mkdir")
 int BPF_PROG(on_cgroup_mkdir, struct cgroup *cgrp, const char *path){
     if (!filter_cgroup) return 0;
 
-    __u64 parent_id = BPF_CORE_READ(cgrp, kn, __parent, id);
+    __u64 parent_id = BPF_CORE_READ(cgrp, kn, parent, id);
     __u64 *root_cg = bpf_map_lookup_elem(&monitored_cgroup, &parent_id);
     if (!root_cg) return 0;
     __u64 root_val = *root_cg; //for verifier and race condition

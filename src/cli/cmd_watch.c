@@ -40,7 +40,7 @@ static int add_prefix(struct watch_opts *o, const char *p) {
 
 cli_status_t cmd_watch_parse(const char *prog, int argc, char **argv, struct app_config *cfg) {
     struct watch_opts *opts = &cfg->watch;
-    opts->uid = FKK_ANY_UID;
+    opts->n_uids = 0;
     opts->op_mask = FKK_OP_MASK_ALL;
     bool op_given = false;
 
@@ -67,10 +67,15 @@ cli_status_t cmd_watch_parse(const char *prog, int argc, char **argv, struct app
             }
             break;
         case 'u':
-            if (parse_uid(optarg, &opts->uid) != 0) {
+            if (opts->n_uids >= FKK_MAX_UIDS) {
+                fprintf(stderr, "at most %d --uid options are allowed\n", FKK_MAX_UIDS);
+                return CLI_ERR;
+            }
+            if (parse_uid(optarg, &opts->uids[opts->n_uids]) != 0) {
                 fprintf(stderr, "bad --uid '%s' (number or existing user)\n", optarg);
                 return CLI_ERR;
             }
+            opts->n_uids++;
             break;
         case 'c':
             if (strlen(optarg) >= TASK_COMM_LEN)

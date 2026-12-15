@@ -3,7 +3,7 @@ project(fkk C)
 
 # OPTIONS
 option(ENABLE_DEBUG "Enable GDB debugging" ON)
-option(ENABLE_ASAN "Enable AddressSanitizer and UBSan" ON)
+option(ENABLE_ASAN "Enable AddressSanitizer and UBSan" OFF)
 
 
 set(CMAKE_C_STANDARD 11)

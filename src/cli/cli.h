@@ -24,7 +24,8 @@ typedef enum {
 
 struct watch_opts {
     uint32_t pid;
-    uint32_t uid;
+    size_t n_uids;
+    uint32_t uids[FKK_MAX_UIDS];
     uint32_t op_mask;
     bool     comm_set;
     char     comm[TASK_COMM_LEN];

@@ -5,3 +5,5 @@
 
 // used in watch options for path prefix
 #define WATCH_MAX_PREFIXES 8
+
+#define FKK_MAX_UIDS 1024

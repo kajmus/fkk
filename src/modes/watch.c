@@ -10,6 +10,7 @@
 #include <string.h>
 #include <pwd.h>
 
+#include <bpf/bpf.h>
 #include <bpf/libbpf.h>
 #include "watch.skel.h"
 
@@ -214,7 +215,7 @@ int mode_watch(struct app_config *cfg){
     if (cfg && cfg->verbose) libbpf_set_print(libbpf_print_fn);
 
 	
-    const struct watch_opts no_filter = { .uid = FKK_ANY_UID, .op_mask = FKK_OP_MASK_ALL };
+    const struct watch_opts no_filter = { .op_mask = FKK_OP_MASK_ALL };
     ctx.opts = cfg ? &cfg->watch : &no_filter;
 
     signal(SIGINT, sig_handler);
@@ -229,7 +230,7 @@ int mode_watch(struct app_config *cfg){
 
     skel->rodata->self_tgid  = (uint32_t)getpid();
     skel->rodata->target_pid = ctx.opts->pid;
-    skel->rodata->target_uid = ctx.opts->uid;
+    skel->rodata->filter_uid    = ctx.opts->n_uids > 0 ? 1 : 0;
     skel->rodata->op_mask    = ctx.opts->op_mask;
     skel->rodata->filter_cgroup =ctx.opts->cgroup_set;
 
@@ -249,6 +250,29 @@ int mode_watch(struct app_config *cfg){
         fprintf(stderr, "Failed to attach BPF skeleton\n");
         goto cleanup;
     }
+
+    if (ctx.opts->n_uids > 0){
+        int map_fd = bpf_map__fd(skel->maps.monitored_uid);
+        if (map_fd < 0) {
+            fprintf(stderr, "Failed to get monitored_uid map fd\n");
+            err = -1;
+            goto cleanup;
+        }
+        __u8 temp = 1;
+        for (uint i=0; i < ctx.opts->n_uids; i++){
+            if (bpf_map_update_elem(bpf_map__fd(skel->maps.monitored_uid), 
+                &ctx.opts->uids[i], 
+                &temp, BPF_ANY) != 0) {
+
+                fprintf(stderr, "Failed to update monitored_uid map\n");
+                err = -1;
+                goto cleanup;
+            }
+        }
+    }
+
+
+
 
     if (ctx.opts->cgroup_set){
         int map_fd = bpf_map__fd(skel->maps.monitored_cgroup);
