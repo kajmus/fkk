@@ -21,6 +21,17 @@ searching for entrypoints and functions
 ### versioned linux source code
     https://elixir.bootlin.com
 
+
+# debug
+
+cjson has problems... on debian to install 
+    
+    sudo apt install libcjson-dev
+
+or fedora
+
+    sudo dnf install cjson-devel
+
 # temp ideas
 
 # web server test
@@ -48,3 +59,5 @@ create web server in cgroup (less variables for forking and shit)
 - (guard) pid should be skipped or overlookd mostly
 - (guard) uid can be policy helpers not a faundation- fauntation for guard should be cgorup
 - (guard) extend cgroup to struct containing id, policies, flags. this is for cases where w e look at the subtree or singular cgorup
+
+- json (monitor) in cli input path of file to save to, (guard) just a switch that saves the data to system logs

@@ -17,6 +17,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_program(CLANG_PROG clang REQUIRED)
 find_program(BPFTOOL_PROG bpftool REQUIRED)
 
+find_package(cJSON REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(LIBBPF REQUIRED libbpf)
 find_package(ZLIB REQUIRED)
@@ -95,6 +96,8 @@ file(GLOB APP_SOURCES
 )
 
 add_executable(fkk ${APP_SOURCES})
+
+target_link_libraries(fkk PRIVATE cjson)
 
 target_compile_options(fkk PRIVATE
     -Wall

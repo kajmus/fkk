@@ -9,6 +9,7 @@
 #include <time.h>
 #include <string.h>
 #include <pwd.h>
+#include <cjson/cJSON.h>
 
 #include <bpf/bpf.h>
 #include <bpf/libbpf.h>
@@ -197,9 +198,31 @@ static int handle_event(void *raw_ctx, void *data, size_t data_s){
     char user[32];
     uid_cache_lookup(ctx, e->uid, user);
 
-    printf("[EVENT] type=%u op=%s pid=%u ppid=%u uid=%u user=%s comm=%s path=%s flags=0x%x\n",
-           e->type, op_to_str(e->file.op), e->pid, e->ppid, e->uid, user,
-           e->comm, e->file.path, e->flags);
+    // printf("[EVENT] type=%u op=%s pid=%u ppid=%u uid=%u user=%s comm=%s path=%s flags=0x%x\n",
+    //        e->type, op_to_str(e->file.op), e->pid, e->ppid, e->uid, user,
+    //        e->comm, e->file.path, e->flags);
+
+    cJSON *json = cJSON_CreateObject();
+    cJSON_AddNumberToObject(json, "type", e->type);
+    cJSON_AddNumberToObject(json, "flags", e->flags);
+    cJSON_AddNumberToObject(json, "timestamp", e->timestamp_ns);
+    cJSON_AddNumberToObject(json, "pid", e->pid);
+    cJSON_AddNumberToObject(json, "ppid", e->ppid);
+    cJSON_AddNumberToObject(json, "uid", e->uid);
+    cJSON_AddNumberToObject(json, "auid", e->auid);
+    cJSON_AddNumberToObject(json, "gid", e->gid);
+    cJSON_AddNumberToObject(json, "euid", e->euid);
+    cJSON_AddNumberToObject(json, "cgroup_id", e->cgroup_id);
+    cJSON_AddStringToObject(json, "comm", e->comm);
+    cJSON_AddStringToObject(json, "path", e->file.path);
+    cJSON_AddStringToObject(json, "op", op_to_str(e->file.op));
+
+
+    char *json_str = cJSON_Print(json);
+
+    printf("%s\n", json_str);
+    cJSON_free(json_str);
+    cJSON_Delete(json);
 
     return 0;
 }
